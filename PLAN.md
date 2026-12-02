@@ -74,9 +74,9 @@ py-ecom/
 - [x] Alembic init (first migration in step 4)
 
 ### 4. Models & schemas
-- [ ] `User`, `Product`, `Order`, `OrderItem` tables
-- [ ] Pydantic schemas: Create / Update / Read per model
-- [ ] First migration (autogenerate) → check tables in Postgres
+- [x] `User`, `Product`, `Order`, `OrderItem` tables
+- [x] Pydantic schemas: Create / Update / Read per model
+- [x] First migration (autogenerate) → check tables in Postgres
 
 ### 5. Product CRUD
 - [ ] `POST/GET/GET:id/PATCH/DELETE /products`

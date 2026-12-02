@@ -17,5 +17,20 @@ services:
       timeout: 3s
       retries: 5
 
+  # DB browser UI (like drizzle-kit studio): http://localhost:8080
+  # Login: System=PostgreSQL, Server=db, Username=ecom, Password=ecom, Database=ecom
+  adminer:
+    image: adminer:4  # pinned: adminer 6.x silently rejects logins in this setup
+    container_name: py-ecom-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DESIGN: dracula
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
