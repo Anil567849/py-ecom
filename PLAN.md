@@ -96,9 +96,9 @@ py-ecom/
 - [x] Middleware vs. Dependencies — when to use which
 
 ### 8. Rate limiting
-- [ ] slowapi setup + global limit
-- [ ] Stricter limit on `/auth/login`
-- [ ] 429 handler
+- [x] slowapi setup + global limit
+- [x] Stricter limit on `/auth/login`
+- [x] 429 handler
 
 ### 9. Cart & Orders
 - [ ] Place order (user's own), DB transaction, stock decrement

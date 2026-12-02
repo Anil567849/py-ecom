@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     # In .env as JSON: CORS_ORIGINS=["http://localhost:3000","https://shop.example.com"]
     cors_origins: list[str] = ["http://localhost:3000"]
 
+    # Rate limiting (slowapi)
+    rate_limit_enabled: bool = True
+    rate_limit_default: str = "100/minute"  # every route, per IP
+    rate_limit_login: str = "5/minute"  # brute-force protection
+    rate_limit_register: str = "10/hour"  # stop mass sign-ups
+    rate_limit_storage: str = "memory://"  # redis://localhost:6379 when running several servers
+
 
 @lru_cache  # build Settings once and reuse it (a cached singleton)
 def get_settings() -> Settings:

@@ -11,6 +11,7 @@ from app.core.db import engine
 from app.core.deps import DbSession
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
+from app.core.rate_limit import setup_rate_limit
 from app.middleware.request_context import RequestContextMiddleware
 from app.routers import auth, products
 
@@ -38,10 +39,12 @@ app = FastAPI(title=settings.app_name, debug=settings.debug, lifespan=lifespan)
 # ORDER MATTERS, and it's the reverse of Express: the LAST one added is the OUTERMOST
 # (runs first on the way in, last on the way out). Request flow here:
 #
-#   request -> CORS -> GZip -> RequestContext -> route -> RequestContext -> GZip -> CORS -> response
+#   request -> CORS -> GZip -> RequestContext -> RateLimit -> route -> ... -> response
 #
-# CORS is outermost, so even error responses (401, 500...) get CORS headers;
+# CORS is outermost, so even error responses (401, 429, 500...) get CORS headers;
 # otherwise the browser hides the real error behind a confusing "CORS error".
+# RateLimit is innermost, so blocked (429) requests are still logged with a request id.
+setup_rate_limit(app)  # global per-IP limit middleware + 429 handler for per-route limits
 app.add_middleware(RequestContextMiddleware)
 app.add_middleware(GZipMiddleware, minimum_size=1000)  # compress responses larger than 1KB
 app.add_middleware(
@@ -60,7 +63,7 @@ app.include_router(auth.router, prefix="/api")
 app.include_router(products.router, prefix="/api")
 
 
-@app.get("/health", tags=["health"])
+@app.get("/health", tags=["health"])  # exempt from the global rate limit (see core/rate_limit.py)
 async def health() -> dict[str, str]:
     # Return a dict and FastAPI serializes it to JSON (like res.json()).
     return {"status": "ok"}
