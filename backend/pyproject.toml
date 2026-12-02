@@ -23,3 +23,11 @@ dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    # slowapi uses an asyncio API deprecated in Python 3.14 (library issue, not ours)
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:slowapi",
+]

@@ -1,11 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Path, Query, status
+from fastapi import APIRouter, BackgroundTasks, Path, Query, status
 
 from app.core.deps import AdminUser, CurrentUser, DbSession
 from app.schemas.common import Page
 from app.schemas.order import OrderCreate, OrderFilter, OrderRead, OrderStatusUpdate
-from app.services import order_service
+from app.services import notifications, order_service
 
 # Every route here needs a logged-in user (CurrentUser or AdminUser).
 router = APIRouter(prefix="/orders", tags=["orders"])
@@ -20,8 +20,16 @@ def _page(items, total: int, f: OrderFilter) -> Page[OrderRead]:
 
 
 @router.post("", response_model=OrderRead, status_code=status.HTTP_201_CREATED)
-async def place_order(db: DbSession, user: CurrentUser, payload: OrderCreate):
-    return await order_service.place_order(db, user, payload)
+async def place_order(
+    db: DbSession, user: CurrentUser, payload: OrderCreate, background: BackgroundTasks
+):
+    order = await order_service.place_order(db, user, payload)
+    # BACKGROUND TASK: runs AFTER the response is sent, so the user doesn't wait ~2s for the email.
+    # Only queued if the order succeeded (an exception above means this line never runs).
+    # Fine for small fire-and-forget jobs. It runs in the same process with no retries, so for
+    # important or heavy work use a real queue (Celery / ARQ / SQS + worker), like BullMQ in Node.
+    background.add_task(notifications.send_order_confirmation, user.email, order.id, float(order.total))
+    return order
 
 
 @router.get("", response_model=Page[OrderRead])

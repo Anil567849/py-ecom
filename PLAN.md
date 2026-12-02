@@ -106,9 +106,9 @@ py-ecom/
 - [x] Relationships + eager loading (`selectinload`)
 
 ### 10. Extras (small)
-- [ ] `BackgroundTasks` (e.g. fake "order email")
-- [ ] One pytest file with `httpx.AsyncClient`
-- [ ] Dockerfile for backend + add to compose
+- [x] `BackgroundTasks` (e.g. fake "order email")
+- [x] One pytest file with `httpx.AsyncClient`
+- [x] Dockerfile for backend + add to compose
 
 ### 11. Frontend (Next.js)
 - [ ] Create app, API base URL in `.env.local`

@@ -32,5 +32,24 @@ services:
       db:
         condition: service_healthy
 
+  # FastAPI backend in a container. Behind a profile, so a plain `docker compose up -d`
+  # still starts only db + adminer (for local dev you run uvicorn --reload yourself).
+  # Run it with:  docker compose --profile full up -d --build   ->  http://localhost:8001/docs
+  api:
+    build: ./backend
+    container_name: py-ecom-api
+    profiles: ["full"]
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      # inside Docker the DB host is the service name "db", not localhost
+      DATABASE_URL: postgresql+asyncpg://ecom:ecom@db:5432/ecom
+      DEBUG: "false"
+    ports:
+      - "8001:8000"  # 8001 on the host so it doesn't clash with your local uvicorn on 8000
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
