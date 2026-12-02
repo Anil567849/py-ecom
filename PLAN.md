@@ -79,9 +79,9 @@ py-ecom/
 - [x] First migration (autogenerate) → check tables in Postgres
 
 ### 5. Product CRUD
-- [ ] `POST/GET/GET:id/PATCH/DELETE /products`
-- [ ] Pagination + filter (query params)
-- [ ] Service layer vs. router (keep routes thin)
+- [x] `POST/GET/GET:id/PATCH/DELETE /products`
+- [x] Pagination + filter (query params)
+- [x] Service layer vs. router (keep routes thin)
 
 ### 6. Auth
 - [ ] Register — hash password (argon2)
