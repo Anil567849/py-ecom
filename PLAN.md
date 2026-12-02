@@ -101,9 +101,9 @@ py-ecom/
 - [x] 429 handler
 
 ### 9. Cart & Orders
-- [ ] Place order (user's own), DB transaction, stock decrement
-- [ ] List my orders; admin lists all
-- [ ] Relationships + eager loading (`selectinload`)
+- [x] Place order (user's own), DB transaction, stock decrement
+- [x] List my orders; admin lists all
+- [x] Relationships + eager loading (`selectinload`)
 
 ### 10. Extras (small)
 - [ ] `BackgroundTasks` (e.g. fake "order email")

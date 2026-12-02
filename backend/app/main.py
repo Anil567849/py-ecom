@@ -13,7 +13,7 @@ from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
 from app.core.rate_limit import setup_rate_limit
 from app.middleware.request_context import RequestContextMiddleware
-from app.routers import auth, products
+from app.routers import auth, orders, products
 
 setup_logging(settings.debug)
 logger = logging.getLogger("app")
@@ -61,6 +61,7 @@ register_exception_handlers(app)
 # Like `app.use("/api", productsRouter)`
 app.include_router(auth.router, prefix="/api")
 app.include_router(products.router, prefix="/api")
+app.include_router(orders.router, prefix="/api")
 
 
 @app.get("/health", tags=["health"])  # exempt from the global rate limit (see core/rate_limit.py)

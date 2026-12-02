@@ -52,3 +52,9 @@ class OrderItem(Base):
 
     order: Mapped["Order"] = relationship(back_populates="items")
     product: Mapped["Product"] = relationship()
+
+    @property
+    def product_name(self) -> str:
+        # Plain Python property, not a column. Only works if `product` was eager-loaded
+        # (selectinload); async SQLAlchemy can't lazy-load it here and would raise.
+        return self.product.name
