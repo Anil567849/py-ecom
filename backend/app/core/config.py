@@ -1,0 +1,25 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Reads values from environment variables / .env (like dotenv + Zod in one).
+
+    Field names map to env vars case-insensitively: `database_url` <- DATABASE_URL.
+    Types are validated: DEBUG=true becomes a real bool.
+    """
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    app_name: str = "py-ecom API"
+    debug: bool = False
+    database_url: str
+
+
+@lru_cache  # build Settings once and reuse it (a cached singleton)
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()
