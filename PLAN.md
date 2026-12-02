@@ -69,14 +69,14 @@ py-ecom/
 - [x] `HTTPException` + custom exception handler
 
 ### 3. Database connection
-- [ ] Async SQLAlchemy engine + session (`core/db.py`)
-- [ ] `get_db` dependency (`Depends`) — FastAPI's DI system
-- [ ] Alembic init + first migration
+- [x] Async SQLAlchemy engine + session (`core/db.py`)
+- [x] `get_db` dependency (`Depends`) — FastAPI's DI system
+- [x] Alembic init (first migration in step 4)
 
 ### 4. Models & schemas
 - [ ] `User`, `Product`, `Order`, `OrderItem` tables
 - [ ] Pydantic schemas: Create / Update / Read per model
-- [ ] Migrate → check tables in Postgres
+- [ ] First migration (autogenerate) → check tables in Postgres
 
 ### 5. Product CRUD
 - [ ] `POST/GET/GET:id/PATCH/DELETE /products`
