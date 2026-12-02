@@ -84,11 +84,11 @@ py-ecom/
 - [x] Service layer vs. router (keep routes thin)
 
 ### 6. Auth
-- [ ] Register — hash password (argon2)
-- [ ] Login — issue JWT (`OAuth2PasswordBearer` so Swagger "Authorize" works)
-- [ ] `get_current_user` dependency
-- [ ] Protect routes; role check (`admin` only for product create/update/delete)
-- [ ] `GET /me`
+- [x] Register — hash password (argon2)
+- [x] Login — issue JWT (`OAuth2PasswordBearer` so Swagger "Authorize" works)
+- [x] `get_current_user` dependency
+- [x] Protect routes; role check (`admin` only for product create/update/delete)
+- [x] `GET /me`
 
 ### 7. Middleware
 - [ ] CORS middleware (for Next.js on :3000)

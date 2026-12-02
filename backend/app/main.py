@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.db import engine, get_db
 from app.core.exceptions import register_exception_handlers
-from app.routers import products
+from app.routers import auth, products
 
 
 # LIFESPAN: code before `yield` runs at startup, code after it at shutdown.
@@ -30,6 +30,7 @@ app = FastAPI(title=settings.app_name, debug=settings.debug, lifespan=lifespan)
 register_exception_handlers(app)
 
 # Like `app.use("/api", productsRouter)`
+app.include_router(auth.router, prefix="/api")
 app.include_router(products.router, prefix="/api")
 
 
