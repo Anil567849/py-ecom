@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
 
+    # Frontends allowed to call the API from the browser.
+    # In .env as JSON: CORS_ORIGINS=["http://localhost:3000","https://shop.example.com"]
+    cors_origins: list[str] = ["http://localhost:3000"]
+
 
 @lru_cache  # build Settings once and reuse it (a cached singleton)
 def get_settings() -> Settings:

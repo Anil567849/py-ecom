@@ -91,9 +91,9 @@ py-ecom/
 - [x] `GET /me`
 
 ### 7. Middleware
-- [ ] CORS middleware (for Next.js on :3000)
-- [ ] Custom middleware: request logging + timing header
-- [ ] Middleware vs. Dependencies — when to use which
+- [x] CORS middleware (for Next.js on :3000)
+- [x] Custom middleware: request logging + timing header
+- [x] Middleware vs. Dependencies — when to use which
 
 ### 8. Rate limiting
 - [ ] slowapi setup + global limit

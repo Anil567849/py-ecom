@@ -1,14 +1,21 @@
+import logging
 from contextlib import asynccontextmanager
-from typing import Annotated
 
-from fastapi import Depends, FastAPI
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.db import engine, get_db
+from app.core.db import engine
+from app.core.deps import DbSession
 from app.core.exceptions import register_exception_handlers
+from app.core.logging import setup_logging
+from app.middleware.request_context import RequestContextMiddleware
 from app.routers import auth, products
+
+setup_logging(settings.debug)
+logger = logging.getLogger("app")
 
 
 # LIFESPAN: code before `yield` runs at startup, code after it at shutdown.
@@ -17,15 +24,34 @@ from app.routers import auth, products
 async def lifespan(app: FastAPI):
     async with engine.connect() as conn:  # fail fast if the DB is unreachable
         await conn.execute(text("SELECT 1"))
-    print("✅ Database connected")
+    logger.info("✅ Database connected")
     yield
     await engine.dispose()  # close all pooled connections
-    print("👋 Database pool closed")
+    logger.info("👋 Database pool closed")
 
 
 # Like `const app = express()`.
 # FastAPI builds OpenAPI docs automatically: /docs (Swagger) and /redoc.
 app = FastAPI(title=settings.app_name, debug=settings.debug, lifespan=lifespan)
+
+# ---------- Middleware ----------
+# ORDER MATTERS, and it's the reverse of Express: the LAST one added is the OUTERMOST
+# (runs first on the way in, last on the way out). Request flow here:
+#
+#   request -> CORS -> GZip -> RequestContext -> route -> RequestContext -> GZip -> CORS -> response
+#
+# CORS is outermost, so even error responses (401, 500...) get CORS headers;
+# otherwise the browser hides the real error behind a confusing "CORS error".
+app.add_middleware(RequestContextMiddleware)
+app.add_middleware(GZipMiddleware, minimum_size=1000)  # compress responses larger than 1KB
+app.add_middleware(
+    CORSMiddleware,  # like the `cors` npm package
+    allow_origins=settings.cors_origins,  # exact origins; never "*" together with credentials
+    allow_credentials=True,  # allow cookies / Authorization header from the browser
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["X-Request-ID", "X-Process-Time"],  # let frontend JS read these headers
+)
 
 register_exception_handlers(app)
 
@@ -40,9 +66,7 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-# Depends(get_db) = dependency injection: FastAPI calls get_db(), passes the session in,
-# and closes it after the response.
 @app.get("/health/db", tags=["health"])
-async def health_db(db: Annotated[AsyncSession, Depends(get_db)]) -> dict[str, str]:
+async def health_db(db: DbSession) -> dict[str, str]:
     version = (await db.execute(text("SELECT version()"))).scalar_one()
     return {"status": "ok", "postgres": version.split(",")[0]}
