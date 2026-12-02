@@ -63,10 +63,10 @@ py-ecom/
 - [x] Explore auto docs at `/docs` (Swagger) and `/redoc`
 
 ### 2. Routing basics (no DB yet)
-- [ ] `APIRouter` + `include_router` with prefix
-- [ ] Path params, query params, request body (Pydantic model)
-- [ ] Response models + status codes
-- [ ] `HTTPException` + custom exception handler
+- [x] `APIRouter` + `include_router` with prefix
+- [x] Path params, query params, request body (Pydantic model)
+- [x] Response models + status codes
+- [x] `HTTPException` + custom exception handler
 
 ### 3. Database connection
 - [ ] Async SQLAlchemy engine + session (`core/db.py`)
