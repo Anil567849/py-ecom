@@ -11,5 +11,6 @@ def setup_logging(debug: bool) -> None:
         format="%(asctime)s %(levelname)-5s %(name)s | %(message)s",
         datefmt="%H:%M:%S",
     )
-    # SQLAlchemy's echo=True already prints SQL; keep its logger from doubling up at DEBUG level
-    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
+    # SQLAlchemy's echo=True attaches its own handler to this logger and prints SQL itself.
+    # Stop those records also bubbling up to the root handler, or every query is printed twice.
+    logging.getLogger("sqlalchemy.engine.Engine").propagate = False

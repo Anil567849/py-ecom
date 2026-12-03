@@ -111,9 +111,9 @@ py-ecom/
 - [x] Dockerfile for backend + add to compose
 
 ### 11. Frontend (Next.js)
-- [ ] Create app, API base URL in `.env.local`
-- [ ] Login / Register pages (store JWT)
-- [ ] Products list + detail
-- [ ] Cart (client state) → checkout calls `/orders`
-- [ ] My orders page
-- [ ] Simple admin page: create product
+- [x] Create app, API base URL in `.env.local`
+- [x] Login / Register pages (store JWT)
+- [x] Products list + detail
+- [x] Cart (client state) → checkout calls `/orders`
+- [x] My orders page
+- [x] Simple admin page: create product
